@@ -1,0 +1,883 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#0b0918">
+<title>راهنمای WORLD WAR</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --bg: #0b0918;
+    --card: #17152b;
+    --card-hover: #201d38;
+    --border: #302b4c;
+    --purple: #ae83ff;
+    --blue: #5cbaff;
+    --yellow: #ffda70;
+    --text: #f7f4ff;
+    --muted: #aaa5c1;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Vazirmatn', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* پس زمینه رنگ پاشی شده */
+
+.background {
+    position: fixed;
+    inset: 0;
+    z-index: -3;
+    background: #0b0918;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.paint {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(65px);
+    opacity: .65;
+    mix-blend-mode: screen;
+}
+
+.paint.purple {
+    width: 580px;
+    height: 420px;
+    background: #7132d7;
+    top: -190px;
+    right: -100px;
+    transform: rotate(-25deg);
+}
+
+.paint.blue {
+    width: 550px;
+    height: 430px;
+    background: #1468c9;
+    top: 28%;
+    left: -220px;
+    transform: rotate(35deg);
+}
+
+.paint.yellow {
+    width: 420px;
+    height: 350px;
+    background: #b68b20;
+    top: 58%;
+    right: -160px;
+    transform: rotate(-30deg);
+}
+
+.paint.purple2 {
+    width: 450px;
+    height: 350px;
+    background: #6126ad;
+    bottom: -180px;
+    left: 25%;
+}
+
+.paint.blue2 {
+    width: 350px;
+    height: 300px;
+    background: #1265a9;
+    bottom: 10%;
+    right: 25%;
+}
+
+/* لکه های نامنظم رنگ */
+
+.splatter {
+    position: absolute;
+    width: 230px;
+    height: 230px;
+    border-radius: 42% 58% 64% 36% / 44% 40% 60% 56%;
+    filter: blur(30px);
+    opacity: .26;
+}
+
+.splatter.a {
+    background: #a44cff;
+    top: 15%;
+    left: 25%;
+}
+
+.splatter.b {
+    background: #ffd34e;
+    top: 40%;
+    right: 15%;
+    width: 180px;
+    height: 180px;
+}
+
+.splatter.c {
+    background: #299cff;
+    bottom: 15%;
+    left: 10%;
+    width: 260px;
+    height: 170px;
+}
+
+/* هدر */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: #100e20;
+    border-bottom: 1px solid #302b49;
+}
+
+.nav {
+    max-width: 1150px;
+    margin: auto;
+    padding: 15px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 900;
+    font-size: 19px;
+    letter-spacing: .5px;
+}
+
+.logo {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border-radius: 13px;
+    background: linear-gradient(135deg,#984cff,#288eff);
+    box-shadow: 0 5px 25px rgba(119,68,255,.28);
+    font-size: 22px;
+}
+
+.nav-label {
+    color: #b7b0d1;
+    font-size: 12px;
+}
+
+/* محتوای اصلی */
+
+.container {
+    max-width: 1000px;
+    margin: auto;
+    padding: 35px 20px 80px;
+}
+
+.hero {
+    text-align: center;
+    padding: 55px 15px 42px;
+}
+
+.tag {
+    display: inline-block;
+    padding: 7px 17px;
+    border: 1px solid #7250a8;
+    background: #24183e;
+    color: #d7c1ff;
+    border-radius: 30px;
+    font-size: 12px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: clamp(36px, 7vw, 65px);
+    font-weight: 900;
+    line-height: 1.5;
+    background: linear-gradient(90deg,#c59aff,#65c3ff,#ffe17b);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.hero p {
+    color: #c0bad5;
+    max-width: 600px;
+    margin: 12px auto 0;
+    line-height: 2.2;
+    font-size: 14px;
+}
+
+.hero-line {
+    width: 105px;
+    height: 4px;
+    margin: 25px auto 0;
+    border-radius: 20px;
+    background: linear-gradient(90deg,#a15aff,#46baff,#ffda62);
+}
+
+/* جستجو */
+
+.search-box {
+    max-width: 650px;
+    margin: 0 auto 30px;
+    position: relative;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 17px 50px 17px 18px;
+    border-radius: 15px;
+    border: 1px solid #3c365c;
+    outline: none;
+    color: white;
+    background: #17152b;
+    font-family: inherit;
+    font-size: 14px;
+    transition: .25s;
+}
+
+.search-box input:focus {
+    border-color: var(--purple);
+    box-shadow: 0 0 20px rgba(151,95,255,.13);
+}
+
+.search-icon {
+    position: absolute;
+    right: 18px;
+    top: 14px;
+    font-size: 21px;
+}
+
+/* معرفی */
+
+.intro {
+    padding: 24px;
+    border: 1px solid #514079;
+    border-radius: 20px;
+    background: linear-gradient(115deg,#25183e,#17213a 65%,#30291d);
+    margin-bottom: 36px;
+}
+
+.intro h2 {
+    font-size: 18px;
+    margin-bottom: 9px;
+    color: #f0e5ff;
+}
+
+.intro p {
+    color: #d0c9df;
+    font-size: 13px;
+    line-height: 2.3;
+}
+
+/* عنوان دسته ها */
+
+.section-title {
+    font-size: 20px;
+    font-weight: 800;
+    margin: 35px 0 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.section-title::before {
+    content: "";
+    width: 5px;
+    height: 26px;
+    border-radius: 10px;
+    background: linear-gradient(#a56aff,#42baff,#ffdc65);
+}
+
+/* آکاردئون */
+
+.accordion {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.item {
+    border: 1px solid #332e4e;
+    border-radius: 17px;
+    background: #17152b;
+    overflow: hidden;
+    transition: .25s;
+}
+
+.item:hover {
+    border-color: #70539d;
+    background: #1c1933;
+}
+
+.item.hidden {
+    display: none;
+}
+
+.item-head {
+    width: 100%;
+    border: 0;
+    background: transparent;
+    color: white;
+    padding: 18px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    font-family: inherit;
+    text-align: right;
+}
+
+.item-name {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.item-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    background: #292044;
+    font-size: 19px;
+}
+
+.plus {
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    display: grid;
+    place-items: center;
+    background: #292441;
+    color: #d2baff;
+    font-size: 22px;
+    transition: .3s;
+}
+
+.item.active .plus {
+    color: #ffda65;
+    background: #3a3023;
+}
+
+.item-content {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows .35s ease;
+}
+
+.item.active .item-content {
+    grid-template-rows: 1fr;
+}
+
+.item-inner {
+    overflow: hidden;
+}
+
+.item-body {
+    border-top: 1px solid #332e4e;
+    padding: 18px 22px 22px;
+    color: #c7c3da;
+    font-size: 13px;
+    line-height: 2.3;
+}
+
+.item-body p {
+    margin-bottom: 12px;
+}
+
+.item-body h3 {
+    font-size: 15px;
+}
+
+.command {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 11px 13px;
+    margin-top: 9px;
+    border-radius: 10px;
+    background: #211e38;
+    border: 1px solid #34304d;
+}
+
+.command code {
+    color: #b9dfff;
+    font-family: inherit;
+    font-size: 12px;
+    direction: rtl;
+}
+
+.copy {
+    flex-shrink: 0;
+    padding: 6px 11px;
+    border: 1px solid #405b83;
+    background: #202f4a;
+    color: #9ed1ff;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 11px;
+    transition: .2s;
+}
+
+.copy:hover {
+    background: #2b4165;
+}
+
+.note {
+    margin-top: 15px;
+    padding: 12px 14px;
+    border-right: 3px solid var(--yellow);
+    background: #30291c;
+    border-radius: 8px;
+    color: #f0dca6;
+    font-size: 12px;
+}
+
+.game-divider {
+    height: 1px;
+    background: #39334f;
+    margin: 25px 0;
+}
+
+/* پایین صفحه */
+
+.footer {
+    text-align: center;
+    margin-top: 65px;
+    padding: 25px 10px;
+    border-top: 1px solid #332e4e;
+    color: #aaa4c0;
+    font-size: 12px;
+    line-height: 2.4;
+}
+
+.footer strong {
+    color: #c2a0ff;
+}
+
+/* پیام کپی */
+
+.toast {
+    position: fixed;
+    bottom: 25px;
+    left: 50%;
+    transform: translate(-50%,20px);
+    padding: 12px 22px;
+    background: #282044;
+    color: white;
+    border: 1px solid #7454a9;
+    border-radius: 12px;
+    opacity: 0;
+    pointer-events: none;
+    transition: .3s;
+    z-index: 100;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.toast.show {
+    opacity: 1;
+    transform: translate(-50%,0);
+}
+
+@media(max-width:600px) {
+    .container {
+        padding: 20px 13px 60px;
+    }
+
+    .hero {
+        padding-top: 40px;
+    }
+
+    .hero p {
+        font-size: 13px;
+    }
+
+    .item-head {
+        padding: 15px;
+    }
+
+    .item-body {
+        padding: 15px;
+    }
+
+    .nav {
+        padding: 12px 15px;
+    }
+
+    .nav-label {
+        font-size: 10px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background">
+    <div class="paint purple"></div>
+    <div class="paint blue"></div>
+    <div class="paint yellow"></div>
+    <div class="paint purple2"></div>
+    <div class="paint blue2"></div>
+    <div class="splatter a"></div>
+    <div class="splatter b"></div>
+    <div class="splatter c"></div>
+</div>
+
+<header>
+    <div class="nav">
+        <div class="brand">
+            <div class="logo">🌍</div>
+            <span>WORLD WAR</span>
+        </div>
+        <div class="nav-label">مرکز راهنمای بازی</div>
+    </div>
+</header>
+
+<main class="container">
+
+    <section class="hero">
+        <span class="tag">راهنمای دستورات بازی</span>
+        <h1>WORLD WAR</h1>
+        <p>
+            به دنیای جنگ جهانی خوش آمدید!
+            تمام دستورات، امکانات و روش‌های پیشرفت در بازی را اینجا یاد بگیرید.
+        </p>
+        <div class="hero-line"></div>
+    </section>
+
+    <div class="search-box">
+        <span class="search-icon">⌕</span>
+        <input id="search" type="text" placeholder="دنبال چه دستوری می‌گردی؟">
+    </div>
+
+    <div class="intro">
+        <h2>✨ از کجا شروع کنم؟</h2>
+        <p>
+            ابتدا وارد ربات شوید و دستور «شروع» را ارسال کنید.
+            سپس می‌توانید موجودی خود را بررسی کنید، کشور بخرید،
+            درآمد کسب کنید و امپراتوری خود را گسترش دهید.
+            برای مشاهده توضیحات هر بخش روی آن بزنید.
+        </p>
+    </div>
+
+    <h2 class="section-title">📚 فهرست راهنما</h2>
+
+    <div class="accordion" id="guide">
+
+        <!-- شروع کار -->
+        <section class="item">
+            <button class="item-head">
+                <span class="item-name"><span class="item-icon">🚀</span> شروع کار</span>
+                <span class="plus">+</span>
+            </button>
+            <div class="item-content"><div class="item-inner">
+                <div class="item-body">
+                    <p>برای آغاز بازی، ابتدا ربات را فعال کنید.</p>
+                    <div class="command"><code>شروع</code><button class="copy">کپی</button></div>
+                    <div class="command"><code>استارت</code><button class="copy">کپی</button></div>
+                    <div class="command"><code>راهنما</code><button class="copy">کپی</button></div>
+                    <div class="note">با شروع بازی، حساب کاربری شما ساخته یا بارگذاری می‌شود.</div>
+                </div>
+            </div></div>
+        </section>
+
+        <!-- حساب کاربری -->
+        <section class="item">
+            <button class="item-head">
+                <span class="item-name"><span class="item-icon">👤</span> حساب کاربری و پروفایل</span>
+                <span class="plus">+</span>
+            </button>
+            <div class="item-content"><div class="item-inner">
+                <div class="item-body">
+                    <p>برای مشاهده اطلاعات و مدیریت نام کاربری خود:</p>
+                    <div class="command"><code>موجودی</code><button class="copy">کپی</button></div>
+                    <div class="command"><code>لقب [نام دلخواه]</code><button class="copy">کپی</button></div>
+                    <div class="command"><code>کشورها</code><button class="copy">کپی</button></div>
+                    <div class="note">دستور موجودی، اطلاعات حساب و دارایی‌های شما را نمایش می‌دهد.</div>
+                </div>
+            </div></div>
+        </section>
+
+        <!-- انتقال پول -->
+        <section class="item">
+            <button class="item-head">
+                <span class="item-name"><span class="item-icon">💰</span> مدیریت مالی و انتقال پول</span>
+                <span class="plus">+</span>
+            </button>
+            <div class="item-content"><div class="item-inner">
+                <div class="item-body">
+                    <p>برای انتقال پول به بازیکنان دیگر، روی پیام شخص موردنظر ریپلای کنید.</p>
+                    <div class="command"><code>انتقال [مبلغ]</code><button class="copy">کپی</button></div>
+                    <div class="command"><code>انتقال 2000000</code><button class="copy">کپی</button></div>
+                    <div class="command"><code>انتقال نصف</code><button class="copy">کپی</button></div>
+                    <p>مقدار انتقال می‌تواند با این عبارت‌ها مشخص شود:</p>
+                    <div class="command"><code>کل / نصف / ربع / ثلث / خمس</code><button class="copy">کپی</button></div>
+                    <div class="note">انتقال پول با ریپلای روی پیام بازیکن انجام می‌شود.</div>
+                </div>
+            </div></div>
+        </section>
+
+        <!-- بانک -->
+        <section class="item">
+            <button class="item-head">
+                <span class="item-name"><span class="item-icon">🏦</span> بانک و سپرده</span>
+                <span class="plus">+</span>
+            </button>
+            <div class="item-content"><div class="item-inner">
+                <div class="item-body">
+                    <p>برای مشاهده وضعیت بانک و مدیریت سپرده خود:</p>
+                    <div class="command"><code>بانک</code><button class="copy">کپی</button></div>
+                    <div class="command"><code>واریز [مبلغ]</code><button class="copy">کپی</button></div>
+                    <div class="command"><code>برداشت [مبلغ]</code><button class="copy">کپی</button></div>
+                </div>
+            </div></div>
+        </section>
+
+        <!-- ماینر -->
+        <section class="item">
+            <button class="item-head">
+                <span class="item-name"><span class="item-icon">⛏️</span> ماینر و استخراج</span>
+                <span class="plus">+</span>
+            </button>
+            <div class="item-content"><div class="item-inner">
+                <div class="item-body">
+                    <p>با خرید و ارتقای ماینر می‌توانید درآمد استخراج خود را افزایش دهید.</p>
+                    <div class="command"><code>ماینر</code><button class="copy">کپی</button></div>
+                    <div class="command"><code>ارتقا ماینر [تعداد]</code><button class="copy">کپی</button></div>
+                    <div class="command"><code>ارتقا ماینر حداکثر</code><button class="copy">کپی</button></div>
+                    <div class="command"><code>جمع ماینر</code><button class="copy">کپی</button></div>
+                    <div class="command"><code>پروفیت</code><button class="copy">کپی</button></div>
+                </div>
+            </div></div>
+        </section>
+
+        <!-- الماس -->
+        <section class="item">
+            <button class="item-head">
+                <span class="item-name"><span class="item-icon">💎</span> الماس</span>
+                <span class="plus">+</span>
+            </button>
+            <div class="item-content"><div class="item-inner">
+                <div class="item-body">
+                    <p>برای خرید یا فروش الماس از دستورات زیر استفاده کنید.</p>
+                    <div class="command"><code>خرید الماس [تعداد]</code><button class="copy">کپی</button></div>
+                    <div class="command"><code>خرید الماس حداکثر</code><button class="copy">کپی</button></div>
+                    <div class="command"><code>فروش الماس [تعداد]</code><button class="copy">کپی</button></div>
+                </div>
+            </div></div>
+        </section>
+
+        <!-- کشور -->
+        <section class="item">
+            <button class="item-head">
+                <span class="item-name"><span class="item-icon">🌍</span> مدیریت کشور</span>
+                <span class="plus">+</span>
+            </button>
+            <div class="item-content"><div class="item-inner">
+                <div class="item-body">
+                    <p>کشور موردنظر خود را انتخاب و اطلاعات آن را مشاهده کنید.</p>
+                    <div class="command"><code>کشورها</code><button class="copy">کپی</button></div>
+                    <div class="command"><code>گرفتن کشور [نام کشور]</code><button class="copy">کپی</button></div>
+                    <div class="command"><code>آمار کشور [نام کشور]</code><button class="copy">کپی</button></div>
+                    <div class="command"><code>درآمد</code><button class="copy">کپی</button></div>
+                    <div class="command"><code>درآمد بگیر</code><button class="copy">کپی</button></div>
+                </div>
+            </div></div>
+        </section>
+
+        <!-- ساختمان -->
+        <section class="item">
+            <button class="item-head">
+                <span class="item-name"><span class="item-icon">🏗️</span> ساختمان‌سازی و توسعه</span>
+                <span class="plus">+</span>
+            </button>
+            <div class="item-content"><div class="item-inner">
+                <div class="item-body">
+                    <p>با ساخت ساختمان‌ها و تجهیزات، کشور خود را توسعه دهید.</p>
+                    <div class="command"><code>ساخت خانه [تعداد]</code><button class="copy">کپی</button></div>
+                    <div class="command"><code>ساخت خانه حداکثر</code><button class="copy">کپی</button></div>
+                    <div class="command"><code>ساخت کارخانه [تعداد]</code><button class="copy">کپی</button></div>
+                    <div class="command"><code>ساخت کارخانه حداکثر</code><button class="copy">کپی</button></div>
+                    <div class="command"><code>ساخت پدافند [تعداد]</code><button class="copy">کپی</button></div>
+                    <div class="command"><code>ساخت پدافند حداکثر</code><button class="copy">کپی</button></div>
+                    <div class="command"><code>ساخت موشک [تعداد]</code><button class="copy">کپی</button></div>
+                    <div class="command"><code>ساخت موشک حداکثر</code><button class="copy">کپی</button></div>
+                </div>
+            </div></div>
+        </section>
+
+        <!-- خزانه -->
+        <section class="item">
+            <button class="item-head">
+                <span class="item-name"><span class="item-icon">🏛️</span> خزانه کشور</span>
+                <span class="plus">+</span>
+            </button>
+            <div class="item-content"><div class="item-inner">
+                <div class="item-body">
+                    <p>برای مشاهده خزانه و انتقال پول به خزانه کشور:</p>
+                    <div class="command"><code>خزانه</code><button class="copy">کپی</button></div>
+                    <div class="command"><code>انتقال خزانه [مبلغ]</code><button class="copy">کپی</button></div>
+                    <div class="command"><code>انتقال خزانه نصف</code><button class="copy">کپی</button></div>
+                    <div class="command"><code>برداشت از خزانه [مبلغ]</code><button class="copy">کپی</button></div>
+                    <div class="command"><code>برداشت از خزانه کل</code><button class="copy">کپی</button></div>
+                </div>
+            </div></div>
+        </section>
+
+        <!-- همه بازی ها در یک بخش -->
+        <section class="item">
+            <button class="item-head">
+                <span class="item-name"><span class="item-icon">🎮</span> بازی‌ها</span>
+                <span class="plus">+</span>
+            </button>
+            <div class="item-content"><div class="item-inner">
+                <div class="item-body">
+
+                    <h3 style="color:#c7a6ff;margin-bottom:12px;">🎲 بازی تاس</h3>
+                    <p>با تعیین مبلغ شرط، بازی تاس را انجام دهید.</p>
+                    <div class="command"><code>تاس</code><button class="copy">کپی</button></div>
+                    <div class="command"><code>تاس [مبلغ]</code><button class="copy">کپی</button></div>
+                    <div class="command"><code>تاس نصف</code><button class="copy">کپی</button></div>
+                    <div class="command"><code>تاس ربع</code><button class="copy">کپی</button></div>
+                    <div class="command"><code>تاس خمس</code><button class="copy">کپی</button></div>
+                    <div class="command"><code>تاس کل</code><button class="copy">کپی</button></div>
+
+                    <div class="game-divider"></div>
+
+                    <h3 style="color:#68c6ff;margin-bottom:12px;">🎡 رولت اروپایی</h3>
+                    <p>مبلغ شرط خود را مشخص کنید و نتیجه بازی را ببینید.</p>
+                    <div class="command"><code>رولت [مبلغ]</code><button class="copy">کپی</button></div>
+                    <div class="command"><code>رولت نصف</code><button class="copy">کپی</button></div>
+                    <div class="command"><code>رولت ربع</code><button class="copy">کپی</button></div>
+                    <div class="command"><code>رولت خمس</code><button class="copy">کپی</button></div>
+                    <div class="command"><code>رولت کل</code><button class="copy">کپی</button></div>
+
+                    <div class="game-divider"></div>
+
+                    <h3 style="color:#ffdc75;margin-bottom:12px;">🎰 بازی اسلات</h3>
+                    <p>با مبلغ دلخواه وارد بازی اسلات شوید.</p>
+                    <div class="command"><code>اسلات [مبلغ]</code><button class="copy">کپی</button></div>
+                    <div class="command"><code>اسلات نصف</code><button class="copy">کپی</button></div>
+                    <div class="command"><code>اسلات ربع</code><button class="copy">کپی</button></div>
+                    <div class="command"><code>اسلات خمس</code><button class="copy">کپی</button></div>
+                    <div class="command"><code>اسلات کل</code><button class="copy">کپی</button></div>
+
+                    <div class="note">
+                        دستورهای بازی باید با امکانات فعال نسخه ربات شما مطابقت داشته باشند.
+                    </div>
+
+                </div>
+            </div></div>
+        </section>
+
+    </div>
+
+    <footer class="footer">
+        <strong>WORLD WAR</strong>
+        <br>
+        مرکز راهنمای بازی و دستورات
+        <br>
+        ساخته شده برای بازیکنان دنیای جنگ جهانی
+    </footer>
+
+</main>
+
+<div class="toast" id="toast">دستور کپی شد ✓</div>
+
+<script>
+const items = document.querySelectorAll(".item");
+const search = document.getElementById("search");
+const toast = document.getElementById("toast");
+
+items.forEach(item => {
+    const head = item.querySelector(".item-head");
+
+    head.addEventListener("click", () => {
+        item.classList.toggle("active");
+
+        item.querySelector(".plus").textContent =
+            item.classList.contains("active") ? "−" : "+";
+    });
+});
+
+// جستجوی دسته ها و دستورات
+search.addEventListener("input", () => {
+    const value = search.value.trim().toLowerCase();
+
+    items.forEach(item => {
+        const match = item.innerText.toLowerCase().includes(value);
+
+        item.classList.toggle("hidden", !match);
+
+        if (value && match) {
+            item.classList.add("active");
+            item.querySelector(".plus").textContent = "−";
+        } else if (!value) {
+            item.classList.remove("active");
+            item.querySelector(".plus").textContent = "+";
+        }
+    });
+});
+
+// کپی دستورات
+document.querySelectorAll(".copy").forEach(button => {
+    button.addEventListener("click", async () => {
+        const command = button.parentElement.querySelector("code").innerText;
+
+        try {
+            await navigator.clipboard.writeText(command);
+
+            toast.textContent = "دستور کپی شد ✓";
+            toast.classList.add("show");
+
+            setTimeout(() => {
+                toast.classList.remove("show");
+            }, 1800);
+
+        } catch {
+            toast.textContent = "کپی در این مرورگر در دسترس نیست";
+            toast.classList.add("show");
+
+            setTimeout(() => {
+                toast.classList.remove("show");
+                toast.textContent = "دستور کپی شد ✓";
+            }, 2200);
+        }
+    });
+});
+</script>
+
+</body>
+</html>
